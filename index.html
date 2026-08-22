@@ -3,57 +3,657 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Draftd · Draftd</title>
+<title>Draftd! — El fantasy que pedía la comunidad</title>
+<meta name="description" content="Fantasy de fútbol español con plantillas libres: draft a ciegas, clausulazos, subastas y puntos que salen del juego real. Gratis, sin anuncios y sin premium.">
+<link rel="canonical" href="https://lightsidestudio.github.io/draftd-web/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Draftd!">
+<meta property="og:title" content="Draftd! — El fantasy que pedía la comunidad">
+<meta property="og:description" content="Draft a ciegas, clausulazos, subastas y puntos que salen del juego real. Gratis, sin anuncios y sin premium.">
+<meta property="og:url" content="https://lightsidestudio.github.io/draftd-web/">
+<meta property="og:image" content="https://lightsidestudio.github.io/draftd-web/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Draftd! — El fantasy que pedía la comunidad">
+<meta name="twitter:description" content="Draft a ciegas, clausulazos, subastas y puntos que salen del juego real. Gratis, sin anuncios y sin premium.">
+<meta name="twitter:image" content="https://lightsidestudio.github.io/draftd-web/assets/og.png">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Geist+Mono:wght@500;700&family=Anton&display=swap">
 <style>
-  :root { color-scheme: light dark; --fg:#16181d; --fg2:#454b56; --fg3:#6b7280;
-          --bg:#ffffff; --linea:#e5e7eb; --acento:#0b74c4; }
-  @media (prefers-color-scheme: dark) {
-    :root { --fg:#e9ecef; --fg2:#b8bfc9; --fg3:#8b93a1; --bg:#0b0d10; --linea:#232830; --acento:#67c8ff; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; padding:0 20px 80px; background:var(--bg); color:var(--fg);
-         font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; }
-  header { padding: 48px 0 24px; border-bottom: 1px solid var(--linea); margin-bottom: 32px; }
-  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em; }
-  h2 { font-size: 18px; margin: 36px 0 10px; letter-spacing: -0.01em; }
-  p { color: var(--fg2); margin: 0 0 12px; }
-  .meta { color: var(--fg3); font-size: 13px; margin: 0; }
-  .entradilla { color: var(--fg2); font-size: 17px; }
-  a { color: var(--acento); }
-  nav { display:flex; gap:18px; flex-wrap:wrap; font-size:14px; padding-bottom:28px; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); }
-  th { color: var(--fg3); font-weight: 600; }
-  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
-  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--linea);
-           color: var(--fg3); font-size: 13px; }
+/* ─────────────────────────────────────────────────────────────
+   Draftd! · landing
+   Los colores son los tokens de la app (src/theme.ts). No se
+   inventa ninguno: si hace falta uno nuevo, sale de ahí.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --bg: #0b0d10; --bg2: #0f1216; --surface: #14181d; --surface2: #1a1f25;
+  --line: #232830; --line-soft: #1b2027;
+  --fg: #e9ecef; --fg2: #aab1ba; --fg3: #6f7680; --fg4: #4a5159;
+  --accent: #2ad4ff; --accent-soft: rgba(42,212,255,0.12); --accent-line: rgba(42,212,255,0.28);
+  --pos: #22c55e; --neg: #ef4444; --warn: #f59e0b; --warn-soft: rgba(245,158,11,0.14);
+  --gold: #f4d35e; --purple: #a78bfa; --def: #67e8f9; --del: #fb7185;
+  --ancho: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: #7fe6ff; }
+h1, h2, h3 { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+::selection { background: rgba(42,212,255,0.28); }
+img { max-width: 100%; }
+
+/* Sin `padding` en atajo: dejaría fuera de juego el `padding-top` de las
+   secciones, que tiene menos especificidad. */
+.wrap { max-width: var(--ancho); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.num { font-variant-numeric: tabular-nums; }
+.cron { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace; }
+.display { font-family: Anton, Impact, sans-serif; text-transform: uppercase; font-weight: 400; letter-spacing: 0.5px; }
+.label { font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--fg3); }
+
+/* ── Fondo que respira ── */
+.aura { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.aura span {
+  position: absolute; top: -18vh; left: 50%; width: 120vw; height: 90vh; margin-left: -60vw;
+  background: radial-gradient(45% 50% at 50% 45%, rgba(42,212,255,0.16), rgba(26,169,212,0.05) 45%, rgba(11,13,16,0) 72%);
+  animation: breathe 11s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100% { opacity: .5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+
+/* ── Nav ── */
+header.nav { position: sticky; top: 0; z-index: 40; }
+.nav-inner {
+  padding: 18px 0; background: transparent; border-bottom: 1px solid transparent;
+  transition: padding .28s ease, background .28s ease, border-color .28s ease;
+}
+.nav.compacta .nav-inner {
+  padding: 10px 0; background: rgba(11,13,16,0.72);
+  -webkit-backdrop-filter: saturate(140%) blur(14px); backdrop-filter: saturate(140%) blur(14px);
+  border-bottom-color: var(--line-soft);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.marca { display: flex; align-items: center; gap: 10px; color: var(--fg); }
+.marca:hover { color: var(--fg); }
+.marca img { border-radius: 7px; display: block; }
+.marca span { font-weight: 700; font-size: 15px; letter-spacing: -0.2px; }
+.nav nav { display: flex; align-items: center; gap: 22px; }
+.nav nav a { font-size: 13px; font-weight: 500; color: var(--fg2); }
+.nav nav a:hover { color: var(--fg); }
+.nav nav a.btn--cta { font-size: 13px; font-weight: 600; padding: 9px 16px; color: #0b0d10; }
+@media (max-width: 620px) { .nav nav a.oculta-movil { display: none; } }
+
+/* ── Botones ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; border-radius: 10px;
+  font-size: 15px; font-weight: 700; padding: 15px 24px;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, opacity .2s ease;
+}
+.btn--cta { background: var(--accent); color: #0b0d10; }
+.btn--cta:hover { color: #0b0d10; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(42,212,255,0.18); }
+.btn--ghost { color: var(--fg); font-weight: 600; border: 1px solid var(--line); }
+.btn--ghost:hover { color: var(--fg); transform: translateY(-2px); border-color: var(--accent-line); }
+.btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.btn[aria-disabled="true"]:hover { transform: none; border-color: var(--line); }
+.botonera { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+/* ── Aparición al hacer scroll ── */
+.rv { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.rv.dentro { opacity: 1; transform: none; }
+.rv[data-d="1"] { transition-delay: .06s; }
+.rv[data-d="2"] { transition-delay: .12s; }
+.rv[data-d="3"] { transition-delay: .18s; }
+
+/* ── Hero ── */
+main { position: relative; z-index: 1; }
+.hero { padding: 96px 24px 72px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero img.logo { width: min(340px, 68vw); height: auto; display: block; }
+.hero h1 { font-size: clamp(40px, 8.2vw, 92px); line-height: 0.94; margin: 28px 0 0; max-width: 15ch; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.sub { margin: 22px 0 0; max-width: 56ch; font-size: 17px; line-height: 1.55; color: var(--fg2); text-wrap: pretty; }
+.hero .botonera { margin-top: 34px; }
+.hero .nota { margin: 14px 0 0; font-size: 12px; color: var(--fg3); }
+.entra { animation: sube .7s cubic-bezier(.2,.7,.2,1) both; }
+.entra[data-d="1"] { animation-delay: .08s; }
+.entra[data-d="2"] { animation-delay: .16s; }
+.entra[data-d="3"] { animation-delay: .24s; }
+.entra[data-d="4"] { animation-delay: .30s; }
+.entra[data-d="5"] { animation-delay: .34s; }
+@keyframes sube { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+details.apk { margin-top: 18px; max-width: 62ch; text-align: left; }
+details.apk summary { cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: var(--fg3); }
+details.apk p { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--fg2); }
+
+/* ── Qué es ── */
+.quees { padding-top: 44px; border-top: 1px solid var(--line-soft); display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+.quees h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.2; }
+.quees p { margin: 0; grid-column: span 2; min-width: 0; font-size: 17px; line-height: 1.62; color: var(--fg2); text-wrap: pretty; }
+@media (max-width: 760px) { .quees p { grid-column: auto; } }
+
+section { padding-top: 84px; }
+h2.grande { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.6px; line-height: 1.1; }
+
+/* ── Mecánicas ── */
+.mecanicas { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 34px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line-soft); border-radius: 14px; padding: 24px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.card:hover { border-color: var(--accent-line); }
+.card .cab { display: flex; align-items: center; gap: 12px; }
+.card .n { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 15px; font-weight: 900; }
+.card h3 { font-size: 17px; font-weight: 700; }
+.card > p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--fg2); }
+.demo { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+
+/* 1 · draft */
+.draft-top { display: flex; align-items: baseline; justify-content: space-between; }
+.draft-top .reloj { font-weight: 700; font-size: 30px; color: var(--accent); letter-spacing: -1px; }
+.barra { height: 4px; border-radius: 999px; background: var(--surface2); overflow: hidden; margin: 14px 0; }
+.barra i { display: block; height: 100%; border-radius: 999px; background: var(--pos); width: 100%; }
+.draft-pie { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--fg3); }
+.draft-pie .num { color: var(--fg2); }
+
+/* 2 · mercado */
+.subasta { border-color: rgba(245,158,11,0.28); padding: 14px; display: flex; align-items: center; gap: 12px; }
+.pos-chip { width: 34px; height: 34px; border-radius: 999px; background: var(--surface2); display: grid; place-items: center; font-size: 10px; font-weight: 700; color: var(--purple); border: 1.5px solid rgba(167,139,250,0.4); flex: 0 0 auto; }
+.subasta .info { flex: 1; min-width: 0; }
+.subasta .info b { display: block; font-size: 14px; font-weight: 600; color: var(--fg); }
+.subasta .info small { font-size: 11px; color: var(--fg3); letter-spacing: .4px; text-transform: uppercase; }
+.subasta .der { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.subasta .puja { font-weight: 700; font-size: 17px; color: var(--fg); }
+.rivales { font-size: 10px; font-weight: 700; letter-spacing: .4px; color: var(--warn); background: var(--warn-soft); padding: 3px 8px; border-radius: 999px; animation: parpadeo 1.8s ease-in-out infinite; }
+@keyframes parpadeo { 0%,72%,100% { opacity: 1; } 78% { opacity: .18; } 86% { opacity: 1; } }
+
+/* 3 · puntos */
+.puntos { display: flex; align-items: flex-end; justify-content: space-between; }
+.puntos .total { font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: -1.5px; color: var(--accent); }
+.puntos .ult { font-size: 22px; font-weight: 700; color: var(--pos); }
+
+/* 4 · forma */
+.forma { padding-bottom: 14px; }
+.forma .barras { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: end; height: 66px; margin-top: 14px; }
+.forma .barras i { display: block; border-radius: 6px; transform: scaleY(0); transform-origin: bottom; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.forma.dentro .barras i { transform: scaleY(1); }
+.forma .barras i:nth-child(2) { transition-delay: .08s; }
+.forma .barras i:nth-child(3) { transition-delay: .16s; }
+.forma .barras i:nth-child(4) { transition-delay: .24s; }
+.forma .barras i:nth-child(5) { transition-delay: .32s; }
+.forma .jornadas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 8px; font-size: 10px; color: var(--fg3); text-align: center; }
+
+/* 5 · clasificación */
+.tabla { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.tabla .fila {
+  display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 12px;
+  padding: 8px 10px; border-radius: 8px; border: 1px solid transparent;
+  opacity: .25; transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .5s ease;
+}
+.tabla.ordenada .fila { opacity: 1; transform: none !important; }
+.tabla .fila .p { font-size: 13px; font-weight: 700; }
+.tabla .fila .eq { font-size: 13px; font-weight: 500; color: var(--fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabla .fila .pts { font-size: 13px; font-weight: 600; color: var(--fg); }
+.tabla .fila.yo { background: var(--accent-soft); border-color: var(--accent-line); }
+.tabla .fila.yo .eq { color: var(--fg); }
+
+/* 6 · once */
+.campo { position: relative; height: 172px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line-soft); overflow: hidden; }
+.campo .medio { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line-soft); }
+.campo .circulo { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border: 1px solid var(--line-soft); border-radius: 999px; }
+.campo b {
+  position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 999px;
+  border: 1.5px solid rgba(11,13,16,0.35); opacity: 0; transform: scale(.4);
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .45s ease, background .5s ease, border-color .5s ease;
+}
+.campo b.puesto { opacity: 1; transform: scale(1); }
+.campo b.hueco { background: transparent !important; border: 1.5px dashed var(--warn); }
+.aviso { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: var(--warn); opacity: 0; transition: opacity .4s ease; }
+.aviso.visible { opacity: 1; }
+.aviso i { width: 6px; height: 6px; border-radius: 999px; background: var(--warn); flex: 0 0 auto; }
+
+/* ── Capturas ── */
+.capturas { overflow: hidden; }
+.tira { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px max(24px, calc((100vw - var(--ancho)) / 2 + 24px)) 60px; perspective: 1400px; }
+.tira figure { flex: 0 0 auto; width: min(272px, 72vw); margin: 0; scroll-snap-align: center; }
+.tira img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); background: var(--bg2); }
+.tira figcaption { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--fg2); }
+@supports (animation-timeline: view(x)) {
+  .tira figure { animation: flota linear both; animation-timeline: view(x); animation-range: entry 0% exit 100%; }
+  .tira figure:nth-child(even) { animation-name: flotaAlt; }
+  @keyframes flota { from { transform: translateY(26px) rotateY(4deg); } to { transform: translateY(-26px) rotateY(-4deg); } }
+  @keyframes flotaAlt { from { transform: translateY(-22px) rotateY(-4deg); } to { transform: translateY(22px) rotateY(4deg); } }
+}
+
+/* ── Gratis ── */
+.gratis {
+  border: 1px solid var(--line-soft); background: var(--bg2); border-radius: 14px; padding: 48px 32px;
+  display: grid; gap: 30px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: center; position: relative; overflow: hidden;
+}
+.gratis .brillo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, rgba(42,212,255,0) 35%, rgba(42,212,255,0.07) 50%, rgba(42,212,255,0) 65%); animation: barrido 7s linear infinite; }
+@keyframes barrido { from { transform: translateX(-30%); } to { transform: translateX(130%); } }
+.gratis h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.6px; line-height: 1.15; }
+.gratis ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.gratis li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--fg2); }
+.gratis li i { width: 6px; height: 6px; border-radius: 999px; background: var(--pos); flex: 0 0 auto; }
+
+/* ── Cierre ── */
+.cierre { padding: 110px 24px 120px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.cierre h2 { font-size: clamp(34px, 6.4vw, 68px); line-height: 0.98; max-width: 18ch; text-wrap: balance; }
+.cierre h2 em { font-style: normal; color: var(--accent); }
+.cierre p { margin: 20px 0 0; max-width: 48ch; font-size: 17px; line-height: 1.55; color: var(--fg2); }
+.cierre .botonera { margin-top: 32px; }
+
+/* ── Pie ── */
+footer.pie { position: relative; z-index: 1; border-top: 1px solid var(--line-soft); background: var(--bg2); }
+footer.pie .wrap { padding: 44px 24px 56px; display: flex; flex-wrap: wrap; gap: 26px; justify-content: space-between; align-items: flex-start; }
+footer.pie .col { display: flex; flex-direction: column; gap: 14px; }
+footer.pie img { width: 132px; height: auto; display: block; opacity: .9; }
+footer.pie p { margin: 0; font-size: 11px; line-height: 1.6; color: var(--fg3); max-width: 46ch; }
+footer.pie p.copy { color: var(--fg4); }
+footer.pie nav { display: flex; flex-direction: column; gap: 10px; }
+footer.pie nav a { font-size: 13px; color: var(--fg2); }
+footer.pie nav a:hover { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .rv { opacity: 1; transform: none; }
+  .forma .barras i { transform: scaleY(1); }
+  .tabla .fila { opacity: 1; transform: none; }
+  .campo b { opacity: 1; transform: scale(1); }
+  .aviso { opacity: 1; }
+}
 </style>
 </head>
 <body>
-<main>
-<nav>
-  <a href="./">Draftd</a>
-  <a href="./privacidad.html">Privacidad</a>
-  <a href="./terminos.html">Términos</a>
-  <a href="./licencias.html">Licencias</a>
-</nav>
-<header>
-  <h1>Draftd</h1>
-  <p class="meta">Fantasy del fútbol español con plantillas libres</p>
+
+<div class="aura" aria-hidden="true"><span></span></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="wrap">
+      <a href="#top" class="marca" aria-label="Draftd! inicio">
+        <img src="assets/icon.png" alt="" width="26" height="26">
+        <span>Draftd!</span>
+      </a>
+      <nav>
+        <a href="#mecanicas" class="oculta-movil">Mecánicas</a>
+        <a href="#capturas" class="oculta-movil">Capturas</a>
+        <a href="#gratis" class="oculta-movil">Gratis</a>
+        <a class="btn btn--cta js-appstore" href="#">Descargar</a>
+      </nav>
+    </div>
+  </div>
 </header>
-<p class="entradilla">Aquí viven los documentos legales de la aplicación. Son los mismos que
-se pueden leer dentro de Draftd, en Ajustes → Más → Legal.</p>
-<h2>Documentos</h2>
-<p>
-  <a href="./privacidad.html">Política de privacidad</a><br>
-  <a href="./terminos.html">Términos y condiciones</a><br>
-  <a href="./licencias.html">Licencias de software libre</a>
-</p>
-<h2>Contacto</h2>
-<p>Para cualquier cuestión, incluido el ejercicio de tus derechos de protección de datos:
-<a href="mailto:draftd@lightsidestudio.com">draftd@lightsidestudio.com</a>.</p>
-<footer>LightSide Studio · <a href="mailto:draftd@lightsidestudio.com">draftd@lightsidestudio.com</a></footer>
+
+<main id="top">
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <img class="logo entra" src="assets/draftd.svg" alt="Draftd!" width="340" height="105">
+    <h1 class="display entra" data-d="1">El fantasy que pedía la <em>comunidad</em>.</h1>
+    <p class="sub entra" data-d="2">Draft a ciegas, clausulazos, subastas y puntos que salen del juego real. Gratis, sin anuncios y sin premium.</p>
+    <div class="botonera entra" data-d="3">
+      <a class="btn btn--cta js-appstore" href="#">Descargar en el App Store</a>
+      <a class="btn btn--ghost js-apk" role="button" aria-disabled="true">Descargar APK para Android</a>
+    </div>
+    <p class="nota entra" data-d="4" id="nota-apk">El APK para Android llega en breve — todavía no está en Google Play</p>
+    <details class="apk entra" data-d="5" id="ayuda-apk" hidden>
+      <summary>Cómo instalar un APK</summary>
+      <p>Descarga el archivo, ábrelo desde las notificaciones y acepta instalar desde este origen. Un paso más que en la tienda, nada más.</p>
+    </details>
+  </section>
+
+  <!-- ── Qué es ── -->
+  <section class="wrap" style="padding-top: 40px;">
+    <div class="quees rv">
+      <h2>Qué es Draftd!</h2>
+      <p>Un fantasy del fútbol español con plantillas libres, sin cuotas rígidas por posición. Dentro de tu liga cada futbolista tiene un solo dueño: si otro mánager lo ficha, tocará negociar, ganar una subasta o pagar su cláusula. Cada plantilla acaba siendo distinta de verdad.</p>
+    </div>
+  </section>
+
+  <!-- ── Mecánicas ── -->
+  <section class="wrap" id="mecanicas">
+    <p class="label" style="margin: 0 0 10px;">Las seis mecánicas</p>
+    <h2 class="grande">Todo lo que pasa en tu liga.</h2>
+    <div class="mecanicas">
+
+      <article class="card rv">
+        <div class="cab">
+          <div class="n" style="background: var(--accent-soft); color: var(--accent);">1</div>
+          <h3>Draft a ciegas</h3>
+        </div>
+        <p>Todos eligen a la vez y en privado. Presupuesto limitado, quince rondas, y la prioridad decide si dos van a por el mismo.</p>
+        <div class="demo">
+          <div class="draft-top">
+            <span class="label">Ronda 1/15</span>
+            <span class="cron reloj" id="reloj">00:42</span>
+          </div>
+          <div class="barra"><i id="barra-reloj"></i></div>
+          <div class="draft-pie">
+            <span>Preselección · 8 de 8 libres</span>
+            <span class="num">200M / 200M</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv" data-d="1">
+        <div class="cab">
+          <div class="n" style="background: var(--warn-soft); color: var(--warn);">2</div>
+          <h3>Mercado vivo</h3>
+        </div>
+        <p>Cláusulas, subastas ciegas, ventas y traspasos negociados con tus rivales.</p>
+        <div class="demo subasta">
+          <div class="pos-chip">MED</div>
+          <div class="info">
+            <b>Lote del día</b>
+            <small>Puja ciega · cierra en 06h 27m</small>
+          </div>
+          <div class="der">
+            <span class="cron puja" id="puja">6,4M€</span>
+            <span class="rivales">2 RIVALES</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv" data-d="2">
+        <div class="cab">
+          <div class="n" style="background: rgba(34,197,94,0.14); color: var(--pos);">3</div>
+          <h3>Puntos del juego real</h3>
+        </div>
+        <p>El motor mide aportación ofensiva y defensiva, influencia en el partido y contexto. Cada puntuación trae su desglose.</p>
+        <div class="demo puntos">
+          <div>
+            <div class="label">Total pts</div>
+            <div class="total num" id="contador">0</div>
+          </div>
+          <div style="text-align: right;">
+            <div class="label">Última jornada</div>
+            <div class="ult num">+45</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv" data-d="3">
+        <div class="cab">
+          <div class="n" style="background: rgba(167,139,250,0.14); color: var(--purple);">4</div>
+          <h3>Estadísticas dentro</h3>
+        </div>
+        <p>Forma, minutos, medias, avanzadas por posición, evolución del valor y próximos rivales, sin salir de la app.</p>
+        <div class="demo forma js-forma">
+          <div class="label">Forma · últimas 5</div>
+          <div class="barras">
+            <i style="height: 62%; background: var(--pos);"></i>
+            <i style="height: 34%; background: var(--warn);"></i>
+            <i style="height: 88%; background: var(--pos);"></i>
+            <i style="height: 22%; background: var(--neg);"></i>
+            <i style="height: 70%; background: var(--pos);"></i>
+          </div>
+          <div class="jornadas num"><span>J7</span><span>J8</span><span>J9</span><span>J10</span><span>J11</span></div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="cab">
+          <div class="n" style="background: rgba(244,211,94,0.14); color: var(--gold);">5</div>
+          <h3>Tu liga, tu club</h3>
+        </div>
+        <p>Crea una liga, invita con un código y construye la identidad de tu equipo: nombre, escudo y eslogan. Clasificación, récords, evolución de puntos y el historial completo de la temporada, jornada a jornada.</p>
+        <div class="demo tabla js-tabla">
+          <div class="fila" style="transform: translateY(80px);">
+            <span class="p num" style="color: var(--gold);">1</span>
+            <span class="eq">Los Clausulazos</span>
+            <span class="pts num">1.284</span>
+          </div>
+          <div class="fila yo" style="transform: translateY(-80px);">
+            <span class="p num" style="color: #c9d1d9;">2</span>
+            <span class="eq">Tu equipo</span>
+            <span class="pts num">1.231</span>
+          </div>
+          <div class="fila" style="transform: translateY(40px);">
+            <span class="p num" style="color: #cd8b5e;">3</span>
+            <span class="eq">FC Prioridad</span>
+            <span class="pts num">1.198</span>
+          </div>
+          <div class="fila" style="transform: translateY(-40px);">
+            <span class="p num" style="color: var(--fg3);">4</span>
+            <span class="eq">Puja Ciega</span>
+            <span class="pts num">1.142</span>
+          </div>
+          <div class="fila">
+            <span class="p num" style="color: var(--fg3);">5</span>
+            <span class="eq">Banquillo Feliz</span>
+            <span class="pts num">1.067</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv" data-d="1">
+        <div class="cab">
+          <div class="n" style="background: rgba(103,232,249,0.14); color: var(--def);">6</div>
+          <h3>El once no se te olvida</h3>
+        </div>
+        <p>Tu alineación se hereda de una jornada a la siguiente: no hay que rehacerla cada semana. Y si te clausulan a un jugador, deja su hueco marcado para que lo veas antes del cierre.</p>
+        <div class="demo" style="padding: 14px;">
+          <div class="campo js-campo">
+            <div class="medio"></div>
+            <div class="circulo"></div>
+            <b style="left: 50%; top: 88%; background: var(--gold);"></b>
+            <b style="left: 18%; top: 70%; background: var(--def);"></b>
+            <b style="left: 39%; top: 73%; background: var(--def);"></b>
+            <b style="left: 61%; top: 73%; background: var(--def);" data-clausulado></b>
+            <b style="left: 82%; top: 70%; background: var(--def);"></b>
+            <b style="left: 22%; top: 46%; background: var(--purple);"></b>
+            <b style="left: 50%; top: 50%; background: var(--purple);"></b>
+            <b style="left: 78%; top: 46%; background: var(--purple);"></b>
+            <b style="left: 25%; top: 18%; background: var(--del);"></b>
+            <b style="left: 50%; top: 12%; background: var(--del);"></b>
+            <b style="left: 75%; top: 18%; background: var(--del);"></b>
+          </div>
+          <div class="aviso js-aviso"><i></i>Te han clausulado un DEF · hueco libre</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ── Capturas ── -->
+  <section class="capturas" id="capturas" style="padding-top: 100px;">
+    <div class="wrap">
+      <p class="label" style="margin: 0 0 10px;">Capturas</p>
+      <h2 class="grande" style="margin-bottom: 8px;">Así se ve por dentro.</h2>
+      <p style="margin: 0; font-size: 15px; color: var(--fg3);">Arrastra para recorrerlas.</p>
+    </div>
+    <div class="tira">
+      <figure>
+        <img src="assets/1-inicio.png" alt="Pantalla de inicio de Draftd! con la posición en la liga, los puntos y el once alineado" loading="lazy" width="640" height="1385">
+        <figcaption>Tu liga entera de un vistazo: puntos, once y mercado.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/2-draft.png" alt="Pantalla del draft de Draftd! con la preselección de jugadores y el reloj de ronda" loading="lazy" width="640" height="1385">
+        <figcaption>El draft a ciegas, con el reloj corriendo.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/3-stats.png" alt="Ficha de un jugador en Draftd! con su forma reciente, estadísticas y próximos rivales" loading="lazy" width="640" height="1385">
+        <figcaption>La ficha del jugador: forma, stats y calendario.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/4-traspaso.png" alt="Pantalla de negociación de un traspaso en Draftd! con jugadores y dinero en la oferta" loading="lazy" width="640" height="1385">
+        <figcaption>Propón, negocia y ficha: jugadores, dinero o cláusula.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/5-mercado.png" alt="Pantalla del mercado de Draftd! con la subasta del día y el tiempo de cierre" loading="lazy" width="640" height="1385">
+        <figcaption>Una subasta ciega cada día, a la hora que decidas.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/6-clasificacion.png" alt="Clasificación de una liga de Draftd! con seis mánagers, su valor de plantilla y sus puntos" loading="lazy" width="640" height="1385">
+        <figcaption>Clasificación, récords e histórico de la liga.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── Gratis ── -->
+  <section class="wrap" id="gratis" style="padding-top: 40px;">
+    <div class="gratis rv">
+      <div class="brillo" aria-hidden="true"></div>
+      <div style="min-width: 0;">
+        <p class="label" style="margin: 0 0 10px;">Gratis de verdad</p>
+        <h2>Sin trampas ni plan premium.</h2>
+      </div>
+      <ul>
+        <li><i></i>Sin anuncios</li>
+        <li><i></i>Sin compras dentro de la aplicación</li>
+        <li><i></i>Sin funciones escondidas tras un plan</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Cierre ── -->
+  <section class="wrap cierre rv">
+    <h2 class="display">Monta tu liga y <em>reparte</em>.</h2>
+    <p>Invita a tus amigos, haced el draft y que gane el que más sepa.</p>
+    <div class="botonera">
+      <a class="btn btn--cta js-appstore" href="#">Descargar en el App Store</a>
+      <a class="btn btn--ghost js-apk" role="button" aria-disabled="true">Descargar APK para Android</a>
+    </div>
+  </section>
+
 </main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="col">
+      <img src="assets/draftd.svg" alt="Draftd!" width="132" height="41">
+      <p>Draftd! no está asociada ni patrocinada por ninguna competición, club o entidad deportiva.</p>
+      <p class="copy num">2026 Lucas Longueira</p>
+    </div>
+    <nav>
+      <a href="mailto:draftd@lightsidestudio.com">Soporte</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="terminos.html">Términos</a>
+      <a href="licencias.html">Licencias</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ── Los dos enlaces de descarga ────────────────────────────────
+  // El APK todavía no existe. En cuanto haya una release de GitHub,
+  // se pega su URL aquí y los botones se activan solos.
+  var APPSTORE_URL = 'https://apps.apple.com/app/draftd-juega-tu-fantasy/id6801915265';
+  var APK_URL = '';
+
+  [].forEach.call(document.querySelectorAll('.js-appstore'), function (a) {
+    a.href = APPSTORE_URL;
+    a.rel = 'noopener';
+  });
+
+  if (APK_URL) {
+    [].forEach.call(document.querySelectorAll('.js-apk'), function (a) {
+      a.href = APK_URL;
+      a.removeAttribute('aria-disabled');
+      a.removeAttribute('role');
+      a.setAttribute('download', '');
+    });
+    document.getElementById('nota-apk').textContent = 'Todavía no está en Google Play — instalación directa';
+    document.getElementById('ayuda-apk').hidden = false;
+  }
+
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── Nav que se compacta ────────────────────────────────────────
+  var nav = document.getElementById('nav');
+  function alScroll() { nav.classList.toggle('compacta', window.scrollY > 120); }
+  window.addEventListener('scroll', alScroll, { passive: true });
+  alScroll();
+
+  // ── Aparición al entrar en pantalla ────────────────────────────
+  function alEntrar(sel, cb, umbral) {
+    var els = document.querySelectorAll(sel);
+    if (!('IntersectionObserver' in window)) { [].forEach.call(els, cb); return; }
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { io.unobserve(e.target); cb(e.target); }
+      });
+    }, { threshold: umbral || 0.2 });
+    [].forEach.call(els, function (el) { io.observe(el); });
+  }
+
+  alEntrar('.rv', function (el) { el.classList.add('dentro'); });
+  alEntrar('.js-forma', function (el) { el.classList.add('dentro'); }, 0.35);
+
+  // La clasificación se ordena sola.
+  alEntrar('.js-tabla', function (el) {
+    setTimeout(function () { el.classList.add('ordenada'); }, quieto ? 0 : 220);
+  }, 0.35);
+
+  // El once se coloca en cascada y, un segundo después, aparece el hueco.
+  alEntrar('.js-campo', function (campo) {
+    var puntos = campo.querySelectorAll('b');
+    var aviso = campo.parentNode.querySelector('.js-aviso');
+    if (quieto) {
+      [].forEach.call(puntos, function (p) { p.classList.add('puesto'); });
+      campo.querySelector('[data-clausulado]').classList.add('hueco');
+      aviso.classList.add('visible');
+      return;
+    }
+    [].forEach.call(puntos, function (p, i) {
+      setTimeout(function () { p.classList.add('puesto'); }, i * 90);
+    });
+    setTimeout(function () {
+      campo.querySelector('[data-clausulado]').classList.add('hueco');
+      aviso.classList.add('visible');
+    }, puntos.length * 90 + 900);
+  }, 0.35);
+
+  if (quieto) {
+    document.getElementById('contador').textContent = '563';
+    return;
+  }
+
+  // ── Reloj del draft ────────────────────────────────────────────
+  var reloj = document.getElementById('reloj');
+  var barra = document.getElementById('barra-reloj');
+  var seg = 42;
+  setInterval(function () {
+    seg = seg > 0 ? seg - 1 : 42;
+    reloj.textContent = '00:' + String(seg).padStart(2, '0');
+    barra.style.width = Math.round((seg / 42) * 100) + '%';
+  }, 1000);
+
+  // ── La puja que sube sola ──────────────────────────────────────
+  var elPuja = document.getElementById('puja');
+  var puja = 6.4;
+  setInterval(function () {
+    puja = puja > 24 ? 6.4 : Math.round(puja * 1.19 * 10) / 10;
+    elPuja.textContent = puja.toFixed(1).replace('.', ',') + 'M€';
+  }, 1800);
+
+  // ── El total de puntos, contando hacia arriba ──────────────────
+  var elContador = document.getElementById('contador');
+  alEntrar('#contador', function () {
+    var dur = 1400, t0 = performance.now(), objetivo = 563;
+    (function paso(ahora) {
+      var p = Math.min(1, (ahora - t0) / dur);
+      elContador.textContent = Math.round(objetivo * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(paso);
+    })(performance.now());
+  }, 0.35);
+})();
+</script>
+
 </body>
 </html>
