@@ -551,10 +551,11 @@ footer.pie nav a:hover { color: var(--accent); }
   'use strict';
 
   // ── Los dos enlaces de descarga ────────────────────────────────
-  // El APK todavía no existe. En cuanto haya una release de GitHub,
-  // se pega su URL aquí y los botones se activan solos.
+  // El APK apunta a `latest`, no a una versión concreta: cada release
+  // que suba un asset llamado `draftd.apk` queda enganchada sola, sin
+  // tocar esto. Vaciar APK_URL vuelve a apagar el botón de Android.
   var APPSTORE_URL = 'https://apps.apple.com/app/draftd-juega-tu-fantasy/id6801915265';
-  var APK_URL = '';
+  var APK_URL = 'https://github.com/LightSideStudio/draftd-web/releases/latest/download/draftd.apk';
 
   [].forEach.call(document.querySelectorAll('.js-appstore'), function (a) {
     a.href = APPSTORE_URL;
