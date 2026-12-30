@@ -16,13 +16,10 @@ del final:
 
 ```js
 var APPSTORE_URL = 'https://apps.apple.com/app/draftd-juega-tu-fantasy/id6801915265';
-var APK_URL = '';   // vacío = el botón de Android sale desactivado
+var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.lightsidestudio.drafted';
 ```
 
-Mientras `APK_URL` esté vacío, el botón de Android se pinta apagado y la nota dice que
-llega en breve. En cuanto haya una release de GitHub con el `.apk`, se pega su URL ahí y
-el botón se activa solo, con su ayuda de instalación. **El binario no va en la rama**:
-GitHub Pages lo serviría desde el repositorio y engordaría cada clone.
+La web ya no ofrece el APK: Android se descarga de Google Play.
 
 Los assets de `assets/` vienen del repositorio de la aplicación (`assets/logo/`,
 `assets/icon.png` y `assets/tienda/`), reescalados para web.

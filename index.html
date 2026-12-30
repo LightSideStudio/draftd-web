@@ -130,9 +130,6 @@ main { position: relative; z-index: 1; }
 .entra[data-d="4"] { animation-delay: .30s; }
 .entra[data-d="5"] { animation-delay: .34s; }
 @keyframes sube { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-details.apk { margin-top: 18px; max-width: 62ch; text-align: left; }
-details.apk summary { cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: var(--fg3); }
-details.apk p { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--fg2); }
 
 /* ── Qué es ── */
 .quees { padding-top: 44px; border-top: 1px solid var(--line-soft); display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
@@ -290,7 +287,7 @@ footer.pie nav a:hover { color: var(--accent); }
         <a href="#mecanicas" class="oculta-movil">Mecánicas</a>
         <a href="#capturas" class="oculta-movil">Capturas</a>
         <a href="#gratis" class="oculta-movil">Gratis</a>
-        <a class="btn btn--cta js-appstore" href="#">Descargar</a>
+        <a class="btn btn--cta js-appstore js-segun-movil" href="#">Descargar</a>
       </nav>
     </div>
   </div>
@@ -305,13 +302,9 @@ footer.pie nav a:hover { color: var(--accent); }
     <p class="sub entra" data-d="2">Draft a ciegas, clausulazos, subastas y puntos que salen del juego real. Gratis, sin anuncios y sin premium.</p>
     <div class="botonera entra" data-d="3">
       <a class="btn btn--cta js-appstore" href="#">Descargar en el App Store</a>
-      <a class="btn btn--ghost js-apk" role="button" aria-disabled="true">Descargar APK para Android</a>
+      <a class="btn btn--ghost js-play" href="#">Descargar en Google Play</a>
     </div>
-    <p class="nota entra" data-d="4" id="nota-apk">El APK para Android llega en breve — todavía no está en Google Play</p>
-    <details class="apk entra" data-d="5" id="ayuda-apk" hidden>
-      <summary>Cómo instalar un APK</summary>
-      <p>Descarga el archivo, ábrelo desde las notificaciones y acepta instalar desde este origen. Un paso más que en la tienda, nada más.</p>
-    </details>
+    <p class="nota entra" data-d="4">¿Tenías el APK de Android? Instala la de Google Play y borra la anterior: tu cuenta y tus ligas siguen ahí.</p>
   </section>
 
   <!-- ── Qué es ── -->
@@ -524,7 +517,7 @@ footer.pie nav a:hover { color: var(--accent); }
     <p>Invita a tus amigos, haced el draft y que gane el que más sepa.</p>
     <div class="botonera">
       <a class="btn btn--cta js-appstore" href="#">Descargar en el App Store</a>
-      <a class="btn btn--ghost js-apk" role="button" aria-disabled="true">Descargar APK para Android</a>
+      <a class="btn btn--ghost js-play" href="#">Descargar en Google Play</a>
     </div>
   </section>
 
@@ -551,26 +544,22 @@ footer.pie nav a:hover { color: var(--accent); }
   'use strict';
 
   // ── Los dos enlaces de descarga ────────────────────────────────
-  // El APK apunta a `latest`, no a una versión concreta: cada release
-  // que suba un asset llamado `draftd.apk` queda enganchada sola, sin
-  // tocar esto. Vaciar APK_URL vuelve a apagar el botón de Android.
   var APPSTORE_URL = 'https://apps.apple.com/app/draftd-juega-tu-fantasy/id6801915265';
-  var APK_URL = 'https://github.com/LightSideStudio/draftd-web/releases/latest/download/draftd.apk';
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.lightsidestudio.drafted';
 
   [].forEach.call(document.querySelectorAll('.js-appstore'), function (a) {
     a.href = APPSTORE_URL;
     a.rel = 'noopener';
   });
 
-  if (APK_URL) {
-    [].forEach.call(document.querySelectorAll('.js-apk'), function (a) {
-      a.href = APK_URL;
-      a.removeAttribute('aria-disabled');
-      a.removeAttribute('role');
-      a.setAttribute('download', '');
-    });
-    document.getElementById('nota-apk').textContent = 'Todavía no está en Google Play — instalación directa';
-    document.getElementById('ayuda-apk').hidden = false;
+  [].forEach.call(document.querySelectorAll('.js-play'), function (a) {
+    a.href = PLAY_URL;
+    a.rel = 'noopener';
+  });
+
+  // El botón de la barra es uno solo: en un Android, a Google Play.
+  if (/Android/i.test(navigator.userAgent)) {
+    document.querySelector('.js-segun-movil').href = PLAY_URL;
   }
 
   var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
