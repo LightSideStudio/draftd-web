@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Draftd! — El fantasy que pedía la comunidad</title>
+<title>Drafted! — El fantasy que pedía la comunidad</title>
 <meta name="description" content="Fantasy de fútbol español con plantillas libres: draft a ciegas, clausulazos, subastas y puntos que salen del juego real. Gratis, sin anuncios y sin premium.">
 <link rel="canonical" href="https://lightsidestudio.github.io/draftd-web/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Draftd!">
-<meta property="og:title" content="Draftd! — El fantasy que pedía la comunidad">
+<meta property="og:site_name" content="Drafted!">
+<meta property="og:title" content="Drafted! — El fantasy que pedía la comunidad">
 <meta property="og:description" content="Draft a ciegas, clausulazos, subastas y puntos que salen del juego real. Gratis, sin anuncios y sin premium.">
 <meta property="og:url" content="https://lightsidestudio.github.io/draftd-web/">
 <meta property="og:image" content="https://lightsidestudio.github.io/draftd-web/assets/og.png">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Draftd! — El fantasy que pedía la comunidad">
+<meta name="twitter:title" content="Drafted! — El fantasy que pedía la comunidad">
 <meta name="twitter:description" content="Draft a ciegas, clausulazos, subastas y puntos que salen del juego real. Gratis, sin anuncios y sin premium.">
 <meta name="twitter:image" content="https://lightsidestudio.github.io/draftd-web/assets/og.png">
 <meta name="theme-color" content="#0b0d10">
@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Geist+Mono:wght@500;700&family=Anton&display=swap">
 <style>
 /* ─────────────────────────────────────────────────────────────
-   Draftd! · landing
+   Drafted! · landing
    Los colores son los tokens de la app (src/theme.ts). No se
    inventa ninguno: si hace falta uno nuevo, sale de ahí.
    ───────────────────────────────────────────────────────────── */
@@ -117,7 +117,7 @@ header.nav { position: sticky; top: 0; z-index: 40; }
 /* ── Hero ── */
 main { position: relative; z-index: 1; }
 .hero { padding: 96px 24px 72px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.hero img.logo { width: min(340px, 68vw); height: auto; display: block; }
+.hero img.logo { width: min(404px, 80vw); height: auto; display: block; }
 .hero h1 { font-size: clamp(40px, 8.2vw, 92px); line-height: 0.94; margin: 28px 0 0; max-width: 15ch; text-wrap: balance; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero p.sub { margin: 22px 0 0; max-width: 56ch; font-size: 17px; line-height: 1.55; color: var(--fg2); text-wrap: pretty; }
@@ -254,7 +254,7 @@ h2.grande { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing:
 footer.pie { position: relative; z-index: 1; border-top: 1px solid var(--line-soft); background: var(--bg2); }
 footer.pie .wrap { padding: 44px 24px 56px; display: flex; flex-wrap: wrap; gap: 26px; justify-content: space-between; align-items: flex-start; }
 footer.pie .col { display: flex; flex-direction: column; gap: 14px; }
-footer.pie img { width: 132px; height: auto; display: block; opacity: .9; }
+footer.pie img { width: 158px; height: auto; display: block; opacity: .9; }
 footer.pie p { margin: 0; font-size: 11px; line-height: 1.6; color: var(--fg3); max-width: 46ch; }
 footer.pie p.copy { color: var(--fg4); }
 footer.pie nav { display: flex; flex-direction: column; gap: 10px; }
@@ -279,9 +279,9 @@ footer.pie nav a:hover { color: var(--accent); }
 <header class="nav" id="nav">
   <div class="nav-inner">
     <div class="wrap">
-      <a href="#top" class="marca" aria-label="Draftd! inicio">
+      <a href="#top" class="marca" aria-label="Drafted! inicio">
         <img src="assets/icon.png" alt="" width="26" height="26">
-        <span>Draftd!</span>
+        <span>Drafted!</span>
       </a>
       <nav>
         <a href="#mecanicas" class="oculta-movil">Mecánicas</a>
@@ -297,7 +297,7 @@ footer.pie nav a:hover { color: var(--accent); }
 
   <!-- ── Hero ── -->
   <section class="hero">
-    <img class="logo entra" src="assets/draftd.svg" alt="Draftd!" width="340" height="105">
+    <img class="logo entra" src="assets/drafted.svg" alt="Drafted!" width="404" height="105">
     <h1 class="display entra" data-d="1">El fantasy que pedía la <em>comunidad</em>.</h1>
     <p class="sub entra" data-d="2">Draft a ciegas, clausulazos, subastas y puntos que salen del juego real. Gratis, sin anuncios y sin premium.</p>
     <div class="botonera entra" data-d="3">
@@ -310,7 +310,7 @@ footer.pie nav a:hover { color: var(--accent); }
   <!-- ── Qué es ── -->
   <section class="wrap" style="padding-top: 40px;">
     <div class="quees rv">
-      <h2>Qué es Draftd!</h2>
+      <h2>Qué es Drafted!</h2>
       <p>Un fantasy del fútbol español con plantillas libres, sin cuotas rígidas por posición. Dentro de tu liga cada futbolista tiene un solo dueño: si otro mánager lo ficha, tocará negociar, ganar una subasta o pagar su cláusula. Cada plantilla acaba siendo distinta de verdad.</p>
     </div>
   </section>
@@ -469,27 +469,27 @@ footer.pie nav a:hover { color: var(--accent); }
     </div>
     <div class="tira">
       <figure>
-        <img src="assets/1-inicio.png" alt="Pantalla de inicio de Draftd! con la posición en la liga, los puntos y el once alineado" loading="lazy" width="640" height="1385">
+        <img src="assets/1-inicio.png" alt="Pantalla de inicio de Drafted! con la posición en la liga, los puntos y el once alineado" loading="lazy" width="640" height="1385">
         <figcaption>Tu liga entera de un vistazo: puntos, once y mercado.</figcaption>
       </figure>
       <figure>
-        <img src="assets/2-draft.png" alt="Pantalla del draft de Draftd! con la preselección de jugadores y el reloj de ronda" loading="lazy" width="640" height="1385">
+        <img src="assets/2-draft.png" alt="Pantalla del draft de Drafted! con la preselección de jugadores y el reloj de ronda" loading="lazy" width="640" height="1385">
         <figcaption>El draft a ciegas, con el reloj corriendo.</figcaption>
       </figure>
       <figure>
-        <img src="assets/3-stats.png" alt="Ficha de un jugador en Draftd! con su forma reciente, estadísticas y próximos rivales" loading="lazy" width="640" height="1385">
+        <img src="assets/3-stats.png" alt="Ficha de un jugador en Drafted! con su forma reciente, estadísticas y próximos rivales" loading="lazy" width="640" height="1385">
         <figcaption>La ficha del jugador: forma, stats y calendario.</figcaption>
       </figure>
       <figure>
-        <img src="assets/4-traspaso.png" alt="Pantalla de negociación de un traspaso en Draftd! con jugadores y dinero en la oferta" loading="lazy" width="640" height="1385">
+        <img src="assets/4-traspaso.png" alt="Pantalla de negociación de un traspaso en Drafted! con jugadores y dinero en la oferta" loading="lazy" width="640" height="1385">
         <figcaption>Propón, negocia y ficha: jugadores, dinero o cláusula.</figcaption>
       </figure>
       <figure>
-        <img src="assets/5-mercado.png" alt="Pantalla del mercado de Draftd! con la subasta del día y el tiempo de cierre" loading="lazy" width="640" height="1385">
+        <img src="assets/5-mercado.png" alt="Pantalla del mercado de Drafted! con la subasta del día y el tiempo de cierre" loading="lazy" width="640" height="1385">
         <figcaption>Una subasta ciega cada día, a la hora que decidas.</figcaption>
       </figure>
       <figure>
-        <img src="assets/6-clasificacion.png" alt="Clasificación de una liga de Draftd! con seis mánagers, su valor de plantilla y sus puntos" loading="lazy" width="640" height="1385">
+        <img src="assets/6-clasificacion.png" alt="Clasificación de una liga de Drafted! con seis mánagers y sus puntos" loading="lazy" width="640" height="1385">
         <figcaption>Clasificación, récords e histórico de la liga.</figcaption>
       </figure>
     </div>
@@ -526,8 +526,8 @@ footer.pie nav a:hover { color: var(--accent); }
 <footer class="pie">
   <div class="wrap">
     <div class="col">
-      <img src="assets/draftd.svg" alt="Draftd!" width="132" height="41">
-      <p>Draftd! no está asociada ni patrocinada por ninguna competición, club o entidad deportiva.</p>
+      <img src="assets/drafted.svg" alt="Drafted!" width="158" height="41">
+      <p>Drafted! no está asociada ni patrocinada por ninguna competición, club o entidad deportiva.</p>
       <p class="copy num">2026 Lucas Longueira</p>
     </div>
     <nav>
@@ -544,7 +544,7 @@ footer.pie nav a:hover { color: var(--accent); }
   'use strict';
 
   // ── Los dos enlaces de descarga ────────────────────────────────
-  var APPSTORE_URL = 'https://apps.apple.com/app/draftd-juega-tu-fantasy/id6801915265';
+  var APPSTORE_URL = 'https://apps.apple.com/app/id6801915265';
   var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.lightsidestudio.drafted';
 
   [].forEach.call(document.querySelectorAll('.js-appstore'), function (a) {

@@ -1,6 +1,6 @@
-# Draftd · web pública
+# Drafted! · web pública
 
-El sitio de [Draftd](https://github.com/LightSideStudio/draftd), la aplicación de fútbol
+El sitio de [Drafted!](https://github.com/LightSideStudio/draftd), la aplicación de fútbol
 fantasy de LightSide Studio: <https://lightsidestudio.github.io/draftd-web/>
 
 Son dos cosas distintas en el mismo repositorio, y conviene no confundirlas.
@@ -15,7 +15,7 @@ Los dos enlaces de descarga viven en una sola línea cada uno, al principio del 
 del final:
 
 ```js
-var APPSTORE_URL = 'https://apps.apple.com/app/draftd-juega-tu-fantasy/id6801915265';
+var APPSTORE_URL = 'https://apps.apple.com/app/id6801915265';
 var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.lightsidestudio.drafted';
 ```
 
